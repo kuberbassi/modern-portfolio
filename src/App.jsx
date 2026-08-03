@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import KineticLandingPage from './pages/KineticLandingPage'; // Updated V3 Kinetic Glass Landing
 
 // Lazy load heavy portfolios
@@ -12,11 +12,18 @@ function App() {
   const isDevSubdomain = hostname.startsWith('dev.');
   const isMusicSubdomain = hostname.startsWith('music.');
 
+  // Determine basename dynamically for GitHub Pages or local
+  const getBasename = () => {
+    if (window.location.pathname.startsWith('/modern-portfolio')) {
+      return '/modern-portfolio';
+    }
+    return import.meta.env.BASE_URL || '/';
+  };
+
   return (
-    <Router>
+    <Router basename={getBasename()}>
       <Suspense fallback={
         <div style={{ height: '100vh', width: '100vw', background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          {/* Minimal Loading State */}
         </div>
       }>
         <Routes>
@@ -30,6 +37,7 @@ function App() {
               <Route path="/" element={<KineticLandingPage />} />
               <Route path="/dev" element={<DevPortfolio />} />
               <Route path="/music" element={<MusicPortfolio />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </>
           )}
         </Routes>
