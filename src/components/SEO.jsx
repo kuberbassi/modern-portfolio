@@ -5,9 +5,9 @@ const SEO = ({
   description = "Rock guitarist, music producer & sound designer crafting high-energy instrumentals. Stream on Spotify, Apple Music & YouTube. Unique blend of technical mastery and creative expression.",
   keywords = "Kuber Bassi, KUβER βΔSSI, KUBER BASSI, KuberB, rock guitar, instrumental music, music producer, sound designer, guitarist, electric guitar, music production",
   ogType = "profile",
-  ogImage = "https://kuberbassi.com/og-image.jpg",
+  ogImage = "/og-image.jpg",
   twitterCard = "summary_large_image",
-  url = "https://kuberbassi.com"
+  url = typeof window !== 'undefined' ? window.location.href : ""
 }) => {
   return (
     <>

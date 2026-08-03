@@ -151,7 +151,6 @@ const KineticLandingPage = () => {
                 description="Explore my creative worlds - immersive guitar instrumentals or cutting-edge development projects. Choose your interface: Music or Code."
                 keywords="Kuber Bassi, portfolio, musician, developer, guitarist, software engineer, music producer, full-stack developer"
                 ogType="website"
-                url="https://kuberbassi.com"
             />
             <KineticCursor />
             <div className="section-layer section-music" onClick={() => handleNavigate('/music')}>

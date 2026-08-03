@@ -151,7 +151,6 @@ const MusicPortfolio = () => {
                 description="Professional guitarist and music producer creating high-energy rock instrumentals."
                 keywords="KUβER βΔSSI, Kuber Bassi, guitarist, music producer, instrumentals, rock music, sound designer, Spotify artist, Apple Music, guitar music"
                 ogType="profile"
-                url="https://music.kuberbassi.com"
             />
             <KineticCursor />
 
