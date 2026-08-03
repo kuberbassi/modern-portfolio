@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 import { fetchYouTubeVideos } from '../utils/youtube';
 
-// Default channel & fallback key
+// Default channel ID
 const DEFAULT_CHANNEL_ID = 'UCcw12FyihnsK7TEHFBVHApw';
-const DEFAULT_API_KEY = '';
 
 // Fallback videos - used if API fails or quota is exhausted
 const FALLBACK_VIDEOS = [
@@ -64,7 +63,7 @@ const useYouTubeVideos = (maxResults = 6) => {
 
     useEffect(() => {
         const loadVideos = async () => {
-            const apiKey = import.meta.env.VITE_YOUTUBE_API_KEY || DEFAULT_API_KEY;
+            const apiKey = import.meta.env.VITE_YOUTUBE_API_KEY || '';
             const channelId = import.meta.env.VITE_YOUTUBE_CHANNEL_ID || DEFAULT_CHANNEL_ID;
 
             setLoading(true);
