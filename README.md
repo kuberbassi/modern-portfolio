@@ -50,7 +50,13 @@ modern-portfolio/
 
 ## 🚀 Local Development
 
+Requires **Node.js 18+**.
+
 ```bash
+git clone https://github.com/kuberbassi/modern-portfolio.git
+cd modern-portfolio
+cp .env.example .env   # optional, for YouTube API key
+
 # Install dependencies
 npm install
 
