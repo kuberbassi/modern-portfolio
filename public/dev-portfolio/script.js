@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const year = new Date().getFullYear();
+    const yearEl = document.getElementById('footer-year');
+    if (yearEl) yearEl.textContent = year <= 2025 ? '2025' : `2025-${String(year).slice(-2)}`;
     gsap.registerPlugin(ScrollTrigger);
     const mainContent = document.getElementById('main-content');
 

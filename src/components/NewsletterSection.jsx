@@ -48,7 +48,7 @@ const NewsletterSection = () => {
 
                 {/* Footer */}
                 <div className={styles.footer}>
-                    <p>© 2025-{new Date().getFullYear()} Kuber Bassi. Forged in Chords & Soul 🔥</p>
+                    <p>© {new Date().getFullYear() <= 2025 ? '2025' : `2025-${String(new Date().getFullYear()).slice(-2)}`} Kuber Bassi. Forged in Chords & Soul 🔥</p>
                 </div>
             </div>
         </section>

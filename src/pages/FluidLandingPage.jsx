@@ -253,7 +253,7 @@ const FluidLandingPage = () => {
                 pointerEvents: 'none',
                 letterSpacing: '0.05em'
             }}>
-                &copy; 2025-{new Date().getFullYear()} Kuber Bassi.
+                &copy; {new Date().getFullYear() <= 2025 ? '2025' : `2025-${String(new Date().getFullYear()).slice(-2)}`} Kuber Bassi.
             </div>
 
         </div>

@@ -363,7 +363,7 @@ const EnhancedFooter = () => {
                 </div>
 
                 <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.05)', textAlign: 'center', fontSize: '0.7rem', opacity: 0.5 }}>
-                    © 2025-{new Date().getFullYear()} KUBER BASSI. ALL SYSTEMS OPERATIONAL.
+                    © {new Date().getFullYear() <= 2025 ? '2025' : `2025-${String(new Date().getFullYear()).slice(-2)}`} KUBER BASSI. ALL SYSTEMS OPERATIONAL.
                 </div>
             </div>
 
