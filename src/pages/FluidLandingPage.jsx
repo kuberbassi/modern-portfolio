@@ -253,7 +253,7 @@ const FluidLandingPage = () => {
                 pointerEvents: 'none',
                 letterSpacing: '0.05em'
             }}>
-                &copy; {new Date().getFullYear() <= 2025 ? '2025' : `2025-${String(new Date().getFullYear()).slice(-2)}`} Kuber Bassi.
+                &copy; {new Date().getFullYear() <= 2025 ? '2025' : `2025-${String(new Date().getFullYear()).slice(-2)}`} <a href="https://kuberbassi.com" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>Kuber Bassi</a>
             </div>
 
         </div>

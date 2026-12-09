@@ -14,7 +14,7 @@ const ContactSection = () => {
                     <a href="https://www.youtube.com/@KuberB" target="_blank" rel="noreferrer"><i className="fab fa-youtube"></i></a>
                     <a href="https://www.instagram.com/kuberbassi.music" target="_blank" rel="noreferrer"><i className="fab fa-instagram"></i></a>
                 </div>
-                <p className={styles.copyright}>&copy; {new Date().getFullYear() <= 2025 ? '2025' : `2025-${String(new Date().getFullYear()).slice(-2)}`} KUβER βΔSSI. Forged in Chord & Soul 🔥.</p>
+                <p className={styles.copyright}>&copy; {new Date().getFullYear() <= 2025 ? '2025' : `2025-${String(new Date().getFullYear()).slice(-2)}`} <a href="https://kuberbassi.com" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>Kuber Bassi</a></p>
             </div>
         </section>
     );
