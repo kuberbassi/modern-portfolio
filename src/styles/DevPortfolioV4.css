@@ -2300,3 +2300,23 @@ body {
 .v4-cardBtn { text-decoration: none; }
 .v4-cardNumber { overflow-wrap: anywhere; font-size: clamp(1.2rem, 2vw, 2rem); }
 @media (max-width: 900px) { .v4-coreGrid { grid-template-columns: 1fr; } }
+
+/* Project cards: restrained materials and clear, useful details. */
+.v4-cardFront, .v4-cardBack { border-radius: 22px; padding: 30px 34px; backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid #ffffff36; box-shadow: 0 22px 50px #0009, inset 0 1px #ffffff30; }
+.v4-cardFront.v4-card-teal, .v4-cardBack.v4-card-teal { background: linear-gradient(125deg, #162b2c, #0d1719 65%, #243b37); }
+.v4-cardFront.v4-card-blue, .v4-cardBack.v4-card-blue { background: linear-gradient(125deg, #1c2b3e, #101721 65%, #26394b); }
+.v4-cardFront.v4-card-red, .v4-cardBack.v4-card-red { background: linear-gradient(125deg, #3b2527, #1c1416 65%, #463034); }
+.v4-cardFront.v4-card-green, .v4-cardBack.v4-card-green { background: linear-gradient(125deg, #25362c, #121b16 65%, #344436); }
+.v4-cardFront::before, .v4-cardBack::before { inset: 0; width: 100%; height: 100%; filter: none; opacity: 1; background: repeating-linear-gradient(130deg, transparent 0 42px, #ffffff05 43px 44px, transparent 45px 85px); }
+.v4-cardInner .v4-cardFront::after, .v4-cardInner .v4-cardBack::after { display: none; }
+.v4-cardProvider { display: grid; gap: 3px; font: 600 13px/1.2 'JetBrains Mono', monospace; letter-spacing: .04em; color: #f8f8f4; }
+.v4-cardProvider small { color: #ffffff8c; font: 500 9px/1.2 'JetBrains Mono', monospace; letter-spacing: .1em; }
+.v4-cardNetwork { position: relative; display: flex; align-items: center; padding-right: 2px; }
+.v4-cardNetwork span { display: block; width: 26px; height: 26px; border-radius: 50%; background: #f0d9a2; opacity: .8; }
+.v4-cardNetwork span + span { margin-left: -9px; background: #e9a66f; }
+.v4-cardChip { width: 48px; height: 36px; border-radius: 7px; background: linear-gradient(135deg, #d9c898, #9d895f 50%, #e0d2ad); border: 1px solid #eadcb4; box-shadow: inset 0 1px #ffffff80; animation: none; }
+.v4-cardChip::before { display: none; }
+.v4-cardNumber { margin: 0; font-size: clamp(1.3rem, 2.1vw, 1.9rem); line-height: 1.2; letter-spacing: .025em; font-weight: 600; overflow-wrap: anywhere; text-shadow: 0 1px 2px #0008; }
+.v4-cardFooter { gap: 12px; }
+.v4-cardHolder, .v4-cardExpiry { font-size: .75rem; letter-spacing: .04em; }
+@media (max-width: 640px) { .v4-cardFront, .v4-cardBack { padding: 22px; border-radius: 18px; } .v4-cardChip { width: 40px; height: 30px; } .v4-cardNumber { font-size: 1.2rem; } }

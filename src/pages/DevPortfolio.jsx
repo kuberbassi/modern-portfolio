@@ -1070,21 +1070,22 @@ const DevPortfolio = () => {
                                         {/* FRONT SIDE - Premium Credit Card */}
                                         <div className={`v4-cardFront ${proj.cardClass}`}>
                                             <div className="v4-cardHeader">
-                                                <div className="v4-cardProvider">{proj.title}</div>
-                                                <div className="v4-cardChip"></div>
+                                                <div className="v4-cardProvider"><span>KUBER BASSI</span><small>PROJECT COLLECTION</small></div>
+                                                <div className="v4-cardNetwork" aria-hidden="true"><span></span><span></span></div>
                                             </div>
 
+                                            <div className="v4-cardChip" aria-hidden="true"></div>
                                             <div className="v4-cardNumber">
-                                                {proj.projectId}
+                                                {proj.title}
                                             </div>
 
                                             <div className="v4-cardFooter">
                                                 <div className="v4-cardHolder">
-                                                    <span className="v4-expiryLabel">LEVEL</span>
+                                                    <span className="v4-expiryLabel">LANGUAGE</span>
                                                     {proj.stat}
                                                 </div>
                                                 <div className="v4-cardExpiry">
-                                                    <span className="v4-expiryLabel">BUILD</span>
+                                                    <span className="v4-expiryLabel">GITHUB</span>
                                                     <span className="v4-expiryValue">{proj.version}</span>
                                                 </div>
                                             </div>
