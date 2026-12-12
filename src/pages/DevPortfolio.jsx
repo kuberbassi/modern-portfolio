@@ -5,7 +5,7 @@ import { ScrollTrigger, Observer } from 'gsap/all';
 import '../styles/DevPortfolioV4.css'; // Global CSS (No Modules)
 import KineticCursor from '../components/KineticCursor';
 import SEO from '../components/SEO';
-import { projects, enrichProjects, getInitialProjects } from '../data/projects';
+import { fetchProjects } from '../data/projects';
 
 gsap.registerPlugin(ScrollTrigger, Observer);
 
@@ -717,7 +717,8 @@ const DevPortfolio = () => {
     });
     const [flippedIndex, setFlippedIndex] = useState(null);
     const [activeIndex, setActiveIndex] = useState(0);
-    const [projectData, setProjectData] = useState(() => getInitialProjects(projects));
+    const [projectData, setProjectData] = useState([]);
+    const [projectStatus, setProjectStatus] = useState('Loading projects from GitHub...');
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
     const mainRef = useRef(null);
     const heroTextRef = useRef(null);
@@ -728,25 +729,21 @@ const DevPortfolio = () => {
     // --- GitHub Metadata Automation ---
     useEffect(() => {
         const fetchGitHubData = async () => {
-            const cacheKey = 'v4_github_cache';
-            const cached = localStorage.getItem(cacheKey);
-            const now = Date.now();
-
-            if (cached) {
-                try {
-                    const { data, timestamp } = JSON.parse(cached);
-                    if (now - timestamp < 3600000) {
-                        setProjectData(data);
-                        return;
-                    }
-                } catch (e) { console.error("Cache parse failed:", e); }
-            }
-
+            const cacheKey = 'v4_github_repositories_v2';
+            let cachedData = null;
             try {
-                const enriched = await enrichProjects(projects);
-                setProjectData(enriched);
-                localStorage.setItem(cacheKey, JSON.stringify({ data: enriched, timestamp: now }));
-            } catch (err) { console.error("GitHub fetch failed:", err); }
+                const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+                if (cached && Array.isArray(cached.data)) cachedData = cached.data;
+                if (cachedData) setProjectData(cachedData);
+            } catch { /* Storage is optional. */ }
+            try {
+                const data = await fetchProjects();
+                setProjectData(data);
+                setProjectStatus(data.length ? '' : 'No public projects found.');
+                try { localStorage.setItem(cacheKey, JSON.stringify({ data, timestamp: Date.now() })); } catch { /* Storage is optional. */ }
+            } catch {
+                setProjectStatus(cachedData?.length ? 'Showing saved projects. GitHub is unavailable.' : 'Projects are temporarily unavailable. Visit GitHub to explore them.');
+            }
         };
 
         if (!loading) fetchGitHubData();
@@ -1057,6 +1054,7 @@ const DevPortfolio = () => {
                         <HyperText text="DEPLOYMENTS" />
                     </h2>
 
+                    {projectStatus && <p className="v4-projectStatus" role="status">{projectStatus} <a href="https://github.com/kuberbassi" target="_blank" rel="noopener noreferrer">GitHub</a></p>}
                     <div className="v4-carouselContainer" ref={carouselRef}>
                         <div className="v4-carouselTrack" ref={wrapperRef}>
                             {projectData.map((proj, i) => (
@@ -1101,18 +1099,8 @@ const DevPortfolio = () => {
                                             <div className="v4-cardDesc">
                                                 <p>{proj.desc}</p>
                                                 <div className="v4-cardActions">
-                                                    <button
-                                                        className="v4-cardBtn v4-cardBtn--primary"
-                                                        onClick={(e) => { e.stopPropagation(); window.open(proj.link, '_blank'); }}
-                                                    >
-                                                        LIVE DEMO →
-                                                    </button>
-                                                    <button
-                                                        className="v4-cardBtn v4-cardBtn--ghost"
-                                                        onClick={(e) => { e.stopPropagation(); window.open(proj.github, '_blank'); }}
-                                                    >
-                                                        SOURCE
-                                                    </button>
+                                                    {proj.link && <a className="v4-cardBtn v4-cardBtn--primary" href={proj.link} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>WEBSITE ↗</a>}
+                                                    <a className="v4-cardBtn v4-cardBtn--ghost" href={proj.github} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>SOURCE</a>
                                                 </div>
                                             </div>
                                         </div>
@@ -1128,7 +1116,7 @@ const DevPortfolio = () => {
                             ←
                         </button>
                         <div className="v4-carouselDots">
-                            {projectData.map((_, i) => (
+                            {projectData.map((_, i) => Math.abs(i - activeIndex) <= 3 && (
                                 <button
                                     key={i}
                                     className={`v4-carouselDot ${activeIndex === i ? 'active' : ''}`}

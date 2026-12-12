@@ -2291,4 +2291,12 @@ body {
         transform: scale(0.6) rotateX(60deg);
     }
 }
-
+
+/* Keep core content clear of the fixed interface at every viewport. */
+.v4-coreSection { width: min(1400px, calc(100% - 2 * clamp(24px, 5vw, 80px))); }
+.v4-coreGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.v4-projectStatus { color: #ccc; text-align: center; padding: 24px; }
+.v4-projectStatus a { color: #a5f3c3; }
+.v4-cardBtn { text-decoration: none; }
+.v4-cardNumber { overflow-wrap: anywhere; font-size: clamp(1.2rem, 2vw, 2rem); }
+@media (max-width: 900px) { .v4-coreGrid { grid-template-columns: 1fr; } }
