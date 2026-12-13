@@ -44,12 +44,15 @@ const KineticLandingPage = () => {
 
     useEffect(() => {
         let animationFrameId;
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+        const isVerticalSplit = () => window.innerWidth <= 1024 || window.innerHeight <= 520;
 
         const updatePhysics = () => {
             if (isTransitioning.current) return;
 
-            // Check for Mobile/Tablet (Vertical Layout)
-            if (window.innerWidth <= 1024) {
+            // Check for Mobile/Tablet/Landscape-Phone (Vertical Stack or CSS-driven Layout)
+            if (isVerticalSplit()) {
                 if (codeLayerRef.current) codeLayerRef.current.style.clipPath = '';
                 if (separatorRef.current) separatorRef.current.style.clipPath = '';
 
@@ -68,25 +71,32 @@ const KineticLandingPage = () => {
         };
 
         const onMouseMove = (e) => {
-            if (isTransitioning.current) return;
+            if (isTransitioning.current || !finePointer.matches) return;
             mouse.current.x = e.clientX / window.innerWidth;
 
-            // Internal Parallax for Text
-            if (window.innerWidth > 768) {
+            // Internal Parallax for Text on desktop only
+            if (!isVerticalSplit()) {
                 const pX = (mouse.current.x - 0.5) * 50;
                 gsap.to('.text-code-container', { x: pX, duration: 1, ease: 'power2.out' });
                 gsap.to('.text-music-container', { x: -pX, duration: 1, ease: 'power2.out' });
             } else {
-                gsap.to('.text-code-container', { x: 0, duration: 1 });
-                gsap.to('.text-music-container', { x: 0, duration: 1 });
+                gsap.set('.text-code-container, .text-music-container', { x: 0 });
+            }
+        };
+
+        const onResize = () => {
+            if (isVerticalSplit()) {
+                gsap.set('.text-code-container, .text-music-container', { x: 0 });
             }
         };
 
         window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('resize', onResize);
         updatePhysics();
 
         return () => {
             window.removeEventListener('mousemove', onMouseMove);
+            window.removeEventListener('resize', onResize);
             cancelAnimationFrame(animationFrameId);
         };
     }, []);
@@ -103,13 +113,13 @@ const KineticLandingPage = () => {
 
         tl.to('.center-hint-v3, .kinetic-footer, .glass-separator', { opacity: 0, duration: 0.3 }, 0);
 
-        const isMobile = window.innerWidth <= 1024;
+        const isStacked = window.innerWidth <= 1024 || window.innerHeight <= 520;
 
         if (path === '/dev') {
             tl.to('.text-code', { scale: 1.2, x: 0, duration: 1, ease: 'expo.inOut' }, 0);
-            tl.to('.text-music', { x: isMobile ? 0 : 100, opacity: 0, duration: 0.5 }, 0);
+            tl.to('.text-music', { x: isStacked ? 0 : 100, opacity: 0, duration: 0.5 }, 0);
 
-            if (!isMobile) {
+            if (!isStacked) {
                 const obj = { val: splitState.current.val };
                 tl.to(obj, {
                     val: 120,
@@ -126,9 +136,9 @@ const KineticLandingPage = () => {
 
         } else {
             tl.to('.text-music', { scale: 1.2, x: 0, duration: 1, ease: 'expo.inOut' }, 0);
-            tl.to('.text-code', { x: isMobile ? 0 : -100, opacity: 0, duration: 0.5 }, 0);
+            tl.to('.text-code', { x: isStacked ? 0 : -100, opacity: 0, duration: 0.5 }, 0);
 
-            if (!isMobile) {
+            if (!isStacked) {
                 const obj = { val: splitState.current.val };
                 tl.to(obj, {
                     val: -20,
@@ -145,7 +155,7 @@ const KineticLandingPage = () => {
     };
 
     return (
-        <div className="kinetic-container" ref={containerRef} style={{ cursor: 'none' }}>
+        <div className="kinetic-container" ref={containerRef}>
             <SEO
                 title="KUBER BASSI | Choose Your Path"
                 description="Explore my creative worlds - immersive guitar instrumentals or cutting-edge development projects. Choose your interface: Music or Code."

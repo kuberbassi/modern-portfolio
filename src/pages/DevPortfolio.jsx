@@ -212,7 +212,8 @@ const InteractiveParticles = () => {
 
         const initParticles = () => {
             particlesRef.current = [];
-            const count = Math.min(Math.floor(width * height / 35000), 60); // Optimized Density & Hard Cap
+            const maxParticles = width <= 768 ? 28 : 60;
+            const count = Math.min(Math.floor(width * height / 35000), maxParticles); // Optimized Density & Hard Cap
             for (let i = 0; i < count; i++) {
                 particlesRef.current.push({
                     x: Math.random() * width,
@@ -224,7 +225,9 @@ const InteractiveParticles = () => {
             }
         };
 
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
         const onMouseMove = (e) => {
+            if (!finePointer.matches) return;
             mouseRef.current.x = e.clientX;
             mouseRef.current.y = e.clientY;
         };
@@ -308,14 +311,7 @@ const EnhancedFooter = () => {
     const navigate = useNavigate();
 
     return (
-        <footer style={{
-            position: 'relative',
-            padding: '3rem 2rem 1rem',
-            background: '#020202',
-            borderTop: '1px solid rgba(0, 255, 136, 0.2)',
-            overflow: 'hidden',
-            marginTop: '3rem'
-        }}>
+        <footer className="v4-footer">
             {/* BACKGROUND GLOW */}
             <div style={{
                 position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
@@ -325,32 +321,27 @@ const EnhancedFooter = () => {
 
             {/* MARQUEE */}
             <div className="v4-marqueeTrack" style={{ opacity: 0.3, marginBottom: '2rem' }}>
-                <span style={{ fontSize: '3rem', fontFamily: 'Anton', color: 'transparent', WebkitTextStroke: '1px rgba(255,255,255,0.1)' }}>
+                <span style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', fontFamily: 'Anton', color: 'transparent', WebkitTextStroke: '1px rgba(255,255,255,0.1)' }}>
                     SYSTEM READY // INITIATE COLLABORATION // SYSTEM READY // INITIATE COLLABORATION //
                 </span>
             </div>
 
-            <div className="v4-container">
+            <div className="v4-footerInner">
                 <div style={{ textAlign: 'center', marginBottom: '3rem', position: 'relative', zIndex: 10 }}>
-                    <p style={{ fontFamily: 'JetBrains Mono', color: '#00ff88', marginBottom: '0.5rem' }}>&lt; TRANSMISSION_OPEN /&gt;</p>
-                    <a href="mailto:me@kuberbassi.com" className="v4-megaLink" style={{ whiteSpace: 'nowrap' }}>
+                    <p style={{ fontFamily: 'JetBrains Mono', color: '#00ff88', marginBottom: '0.5rem', fontSize: 'clamp(0.75rem, 2vw, 0.95rem)' }}>&lt; TRANSMISSION_OPEN /&gt;</p>
+                    <a href="mailto:me@kuberbassi.com" className="v4-megaLink">
                         LET'S BUILD THE FUTURE
                     </a>
                 </div>
 
-                <div style={{
-                    display: 'flex', justifyContent: 'center', alignItems: 'flex-start', gap: 'clamp(2rem, 8vw, 6rem)', flexWrap: 'wrap',
-                    borderTop: '1px solid #111', paddingTop: '2rem',
-                    fontFamily: 'JetBrains Mono', fontSize: '0.8rem', color: '#666',
-                    textAlign: 'center', maxWidth: '800px', margin: '0 auto'
-                }}>
+                <div className="v4-footerGrid">
                     <div>
                         <strong style={{ color: '#fff', display: 'block', marginBottom: '1rem' }}>SOCIAL_UPLINK</strong>
-                        <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center' }}>
-                            <a href="https://github.com/kuberbassi" target="_blank" rel="noopener noreferrer" className="v4-footerIcon"><i className="fab fa-github"></i></a>
-                            <a href="https://www.linkedin.com/in/kuberbassi/" target="_blank" rel="noopener noreferrer" className="v4-footerIcon"><i className="fab fa-linkedin"></i></a>
-                            <a href="https://www.instagram.com/kuber.bassi/" target="_blank" rel="noopener noreferrer" className="v4-footerIcon"><i className="fab fa-instagram"></i></a>
-                            <a href="mailto:me@kuberbassi.com" className="v4-footerIcon"><i className="fas fa-envelope"></i></a>
+                        <div style={{ display: 'flex', gap: '1.25rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                            <a href="https://github.com/kuberbassi" target="_blank" rel="noopener noreferrer" className="v4-footerIcon" aria-label="GitHub"><i className="fab fa-github"></i></a>
+                            <a href="https://www.linkedin.com/in/kuberbassi/" target="_blank" rel="noopener noreferrer" className="v4-footerIcon" aria-label="LinkedIn"><i className="fab fa-linkedin"></i></a>
+                            <a href="https://www.instagram.com/kuber.bassi/" target="_blank" rel="noopener noreferrer" className="v4-footerIcon" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
+                            <a href="mailto:me@kuberbassi.com" className="v4-footerIcon" aria-label="Email"><i className="fas fa-envelope"></i></a>
                         </div>
                     </div>
                     <div>
@@ -373,29 +364,8 @@ const EnhancedFooter = () => {
                     e.preventDefault();
                     navigate('/');
                 }}
-                style={{
-                    position: 'fixed',
-                    bottom: 'max(3rem, env(safe-area-inset-bottom, 3rem))',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    width: '70px',
-                    height: '70px',
-                    borderRadius: '50%',
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    backdropFilter: 'blur(10px)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#fff',
-                    fontSize: '1.4rem',
-                    textDecoration: 'none',
-                    zIndex: 9999,
-                    transition: 'all 0.3s ease',
-                    boxShadow: '0 0 25px rgba(0,0,0,0.6)'
-                }}
-                onMouseOver={(e) => { e.currentTarget.style.transform = 'translateX(-50%) scale(1.1)'; e.currentTarget.style.background = 'rgba(0, 255, 136, 0.8)'; }}
-                onMouseOut={(e) => { e.currentTarget.style.transform = 'translateX(-50%) scale(1)'; e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)'; }}
+                className="v4-homeBubble"
+                aria-label="Back to hub"
             >
                 <i className="fas fa-home"></i>
             </a>
@@ -660,6 +630,8 @@ const BiosLoader = ({ onComplete }) => {
             {/* Dedicated fade overlay to prevent 3D flattening glitch */}
             <div className="v4-fade-overlay" style={{ position: 'absolute', inset: 0, backgroundColor: '#050505', opacity: 0, zIndex: 50, pointerEvents: 'none' }}></div>
             
+            {/* Responsive scaler wrapper so GSAP transform on .v4-laptop never clobbers CSS scaling */}
+            <div className="v4-laptop-scaler">
             {/* 3D Laptop */}
             <div className="v4-laptop">
                 {/* Base & Keyboard */}
@@ -704,6 +676,7 @@ const BiosLoader = ({ onComplete }) => {
                         </div>
                     </div>
                 </div>
+            </div>
             </div>
         </div>
     );
@@ -778,14 +751,20 @@ const DevPortfolio = () => {
             .from('.v4-monolithText', { y: 150, opacity: 0, duration: 2.0, ease: "elastic.out(1, 0.4)", stagger: 0.12 }, "-=0.8")
             .from('.v4-cube', { scale: 0, rotation: 720, opacity: 0, duration: 2.5, ease: "back.out(1.4)" }, "-=1.5");
 
-            // 2. MAGNETIC TEXT EFFECT
+            // 2. MAGNETIC TEXT EFFECT (desktop fine pointers only)
+            const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
             const handleMouseMove = (e) => {
+                if (!finePointer.matches) return;
                 const { clientX, clientY } = e;
                 const { innerWidth, innerHeight } = window;
                 const x = (clientX / innerWidth - 0.5) * 2;
                 const y = (clientY / innerHeight - 0.5) * 2;
-                gsap.to(heroTextRef.current, { x: x * 30, y: y * 30, duration: 1.2, ease: "power2.out" });
-                gsap.to(artifactRef.current, { x: -x * 20, y: -y * 20, rotationY: x * 15, rotationX: -y * 15, duration: 1.8, ease: "power2.out" });
+                if (heroTextRef.current) {
+                    gsap.to(heroTextRef.current, { x: x * 30, y: y * 30, duration: 1.2, ease: "power2.out" });
+                }
+                if (artifactRef.current) {
+                    gsap.to(artifactRef.current, { x: -x * 20, y: -y * 20, rotationY: x * 15, rotationX: -y * 15, duration: 1.8, ease: "power2.out" });
+                }
             };
             window.addEventListener('mousemove', handleMouseMove);
 
@@ -835,11 +814,11 @@ const DevPortfolio = () => {
         activeIndexRef.current = activeIndex;
     }, [activeIndex]);
 
-    const goToCard = useCallback((idx) => {
+    const goToCard = useCallback((idx, instant = false) => {
         if (!wrapperRef.current || !carouselRef.current || projectData.length === 0) return;
         const clamped = Math.max(0, Math.min(idx, projectData.length - 1));
         setActiveIndex(clamped);
-        setFlippedIndex(null); // unflip when navigating
+        if (!instant) setFlippedIndex(null); // unflip when navigating
 
         const cards = wrapperRef.current.querySelectorAll('.v4-projectCardNew');
         if (!cards[clamped]) return;
@@ -851,10 +830,33 @@ const DevPortfolio = () => {
 
         gsap.to(wrapperRef.current, {
             x: targetX,
-            duration: 0.7,
+            duration: instant ? 0 : 0.7,
             ease: 'power3.out'
         });
     }, [projectData.length]);
+
+    // Touch swipe support for mobile/tablet carousel
+    const touchStartRef = useRef({ x: 0, y: 0, active: false });
+    const handleCarouselTouchStart = (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartRef.current = {
+            x: e.touches[0].clientX,
+            y: e.touches[0].clientY,
+            active: true
+        };
+    };
+
+    const handleCarouselTouchEnd = (e) => {
+        if (!touchStartRef.current.active || e.changedTouches.length === 0) return;
+        const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
+        const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
+        touchStartRef.current.active = false;
+
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) goToCard(activeIndexRef.current + 1);
+            else goToCard(activeIndexRef.current - 1);
+        }
+    };
 
     // Keyboard navigation (uses ref to avoid re-registering on every activeIndex change)
     useEffect(() => {
@@ -868,10 +870,15 @@ const DevPortfolio = () => {
         return () => window.removeEventListener('keydown', handleKey);
     }, [loading, projectData.length, goToCard]);
 
-    // Center first card on initial load
+    // Center active card on initial load and keep centered on viewport resize/orientation change
     useEffect(() => {
         if (!loading && projectData.length > 0) {
-            requestAnimationFrame(() => goToCard(0));
+            requestAnimationFrame(() => goToCard(activeIndexRef.current, true));
+            const handleResize = () => {
+                requestAnimationFrame(() => goToCard(activeIndexRef.current, true));
+            };
+            window.addEventListener('resize', handleResize);
+            return () => window.removeEventListener('resize', handleResize);
         }
     }, [loading, projectData.length, goToCard]);
 
@@ -1041,8 +1048,8 @@ const DevPortfolio = () => {
                                 }}
                             >
                                 <div className="v4-holoIcon">{core.icon}</div>
-                                <h3 style={{ fontFamily: 'Anton', fontSize: '1.8rem', color: '#fff', marginBottom: '1rem', letterSpacing: '1px' }}>{core.title}</h3>
-                                <p style={{ color: '#aaa', lineHeight: 1.6, fontSize: '1.1rem', fontWeight: 300 }}>{core.desc}</p>
+                                <h3 className="v4-holoTitle">{core.title}</h3>
+                                <p className="v4-holoDesc">{core.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -1055,7 +1062,12 @@ const DevPortfolio = () => {
                     </h2>
 
                     {projectStatus && <p className="v4-projectStatus" role="status">{projectStatus} <a href="https://github.com/kuberbassi" target="_blank" rel="noopener noreferrer">GitHub</a></p>}
-                    <div className="v4-carouselContainer" ref={carouselRef}>
+                    <div
+                        className="v4-carouselContainer"
+                        ref={carouselRef}
+                        onTouchStart={handleCarouselTouchStart}
+                        onTouchEnd={handleCarouselTouchEnd}
+                    >
                         <div className="v4-carouselTrack" ref={wrapperRef}>
                             {projectData.map((proj, i) => (
                                 <div
@@ -1130,7 +1142,11 @@ const DevPortfolio = () => {
                             →
                         </button>
                     </div>
-                    <p className="v4-carouselHint">Use ← → arrow keys or click to navigate &nbsp;·&nbsp; Click active card to flip</p>
+                    <p className="v4-carouselHint">
+                        {isMobile
+                            ? 'Swipe or tap arrows to navigate · Tap active card to flip'
+                            : 'Use ← → arrow keys or click to navigate · Click active card to flip'}
+                    </p>
 
                 </section>
 

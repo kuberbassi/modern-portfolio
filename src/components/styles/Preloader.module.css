@@ -191,3 +191,21 @@
     pointer-events: none;
     z-index: 10001;
 }
+
+@media (max-width: 480px) {
+    .stage {
+        gap: 2.75rem;
+        transform: scale(0.85);
+    }
+
+    .status {
+        letter-spacing: 0.25em;
+    }
+}
+
+@media (max-height: 520px) {
+    .stage {
+        gap: 2rem;
+        transform: scale(0.72);
+    }
+}

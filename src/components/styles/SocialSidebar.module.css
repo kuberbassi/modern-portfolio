@@ -172,33 +172,44 @@
 
 /* Mobile */
 @media (max-width: 768px) {
+    /* Hide floating vertical social column on mobile so it never overlaps cards/text;
+       full social links remain accessible in the Connect section. */
     .sidebarLeft {
-        left: 1.5rem;
-        bottom: 11rem;
-        /* Increased from 6rem to clear AUDIO text completely */
-        top: auto;
-        transform: none;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.25rem;
+        display: none;
     }
 
     .sidebarRight {
-        right: 1.5rem;
-        bottom: 1.5rem;
+        right: 1rem;
+        bottom: max(1.35rem, env(safe-area-inset-bottom, 1.35rem));
         writing-mode: horizontal-tb;
     }
 
-    /* Fix collision with SidebarLeft */
+    .soundToggle {
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+    }
+
     .sidebarBottomLeft {
-        left: 1.5rem;
-        bottom: 1.5rem;
-        /* Move to very bottom corner */
+        left: 1rem;
+        bottom: max(1.35rem, env(safe-area-inset-bottom, 1.35rem));
         writing-mode: vertical-rl;
-        gap: 0.5rem;
+        gap: 0.4rem;
+    }
+
+    .audioLabel {
+        font-size: 0.65rem;
     }
 
     .liquidContainer {
-        height: 30px;
+        width: 11px;
+        height: 26px;
+    }
+}
+
+@media (max-height: 440px) and (max-width: 960px) {
+    .sidebarLeft,
+    .sidebarBottomLeft,
+    .sidebarRight {
+        display: none;
     }
 }

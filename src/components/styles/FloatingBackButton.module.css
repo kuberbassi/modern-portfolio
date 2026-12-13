@@ -1,12 +1,11 @@
 .container {
     position: fixed;
-    bottom: 2rem;
+    bottom: max(1.5rem, env(safe-area-inset-bottom, 1.5rem));
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
     pointer-events: none;
     /* Container doesn't block, bubble does */
-    mix-blend-mode: difference;
 }
 
 .bubble {
@@ -14,9 +13,10 @@
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(18, 18, 18, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -24,6 +24,22 @@
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     position: relative;
     overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 768px) {
+    .container {
+        bottom: max(1.05rem, env(safe-area-inset-bottom, 1.05rem));
+    }
+
+    .bubble {
+        width: 44px;
+        height: 44px;
+    }
+
+    .icon {
+        font-size: 1rem;
+    }
 }
 
 .bubble:hover {

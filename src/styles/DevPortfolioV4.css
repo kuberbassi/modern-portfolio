@@ -388,11 +388,13 @@ body {
 /* --- HERO SECTION --- */
 .v4-heroSection {
     position: relative;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: clamp(5rem, 10vh, 7rem) clamp(1.25rem, 5vw, 4rem) clamp(11rem, 22vh, 14rem);
     z-index: 10;
     perspective: 1000px;
     overflow: hidden;
@@ -403,35 +405,36 @@ body {
     position: relative;
     z-index: 2;
     text-align: center;
+    max-width: 100%;
     /* mix-blend-mode: exclusion; REMOVED - Can cause visibility issues on dark backgrounds */
 }
 
 .v4-monolithText {
     font-family: 'Anton', sans-serif;
-    font-size: 15vw;
+    font-size: clamp(3.5rem, 14vw, 13.5rem);
     line-height: 0.85;
     text-transform: uppercase;
     color: #fff;
     white-space: nowrap;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.04em;
     pointer-events: auto;
     text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
     /* Subtle glow */
 }
 
 .v4-monolithSub {
-    display: block;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 1.2rem;
-    letter-spacing: 0.5rem;
+    font-size: clamp(0.7rem, 1.4vw, 1.15rem);
+    letter-spacing: clamp(0.12rem, 0.45vw, 0.45rem);
     color: #00ff88;
     text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
-    margin-top: 2rem;
+    margin-top: clamp(1.25rem, 3vh, 2rem);
     text-transform: uppercase;
     background: rgba(0, 255, 136, 0.1);
-    padding: 0.5rem 1.5rem;
+    padding: 0.5rem 1.25rem;
     border-radius: 4px;
     display: inline-block;
+    max-width: 100%;
     border: 1px solid rgba(0, 255, 136, 0.2);
 }
 
@@ -980,14 +983,81 @@ body {
 }
 
 /* --- MEGA FOOTER --- */
+.v4-footer {
+    position: relative;
+    padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2.5rem) calc(6rem + env(safe-area-inset-bottom, 0px));
+    background: #020202;
+    border-top: 1px solid rgba(0, 255, 136, 0.2);
+    overflow: hidden;
+    margin-top: 3rem;
+}
+
+.v4-footerInner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.v4-footerGrid {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(2rem, 8vw, 6rem);
+    flex-wrap: wrap;
+    border-top: 1px solid #111;
+    padding-top: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #666;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.v4-homeBubble {
+    position: fixed;
+    bottom: max(1.25rem, env(safe-area-inset-bottom, 1.25rem));
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(18, 18, 18, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.25rem;
+    text-decoration: none;
+    z-index: 9999;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .v4-homeBubble:hover {
+        transform: translateX(-50%) scale(1.1);
+        background: rgba(0, 255, 136, 0.85);
+        color: #050505;
+        border-color: #00ff88;
+    }
+}
+
 .v4-megaLink {
     font-family: 'Anton', sans-serif;
-    font-size: 8rem;
-    line-height: 0.9;
+    font-size: clamp(2.1rem, 8.5vw, 7.5rem);
+    line-height: 0.95;
     color: #fff;
     text-decoration: none;
     transition: all 0.3s ease;
     display: inline-block;
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 .v4-megaLink:hover {
@@ -1048,13 +1118,21 @@ body {
 
 @media (max-width: 768px) {
     .v4-megaLink {
-        font-size: 4rem;
+        font-size: clamp(2.1rem, 10.5vw, 3.6rem);
     }
 }
 
 /* ... previous styles ... */
 
 /* --- RESPONSIVE REFINEMENTS --- */
+
+/* SMALL LAPTOP / TABLET LANDSCAPE & PORTRAIT */
+@media (max-width: 1100px) {
+    .v4-hudCorner.bottom-left,
+    .v4-hudCorner.bottom-right {
+        display: none !important;
+    }
+}
 
 /* TABLET (Portrait/Landscape) - 769px to 1024px */
 @media (min-width: 769px) and (max-width: 1024px) {
@@ -1076,7 +1154,7 @@ body {
     }
 
     .v4-monolithText {
-        font-size: 14vw;
+        font-size: clamp(4.5rem, 13vw, 8.5rem);
     }
 
     .v4-glassCard {
@@ -1086,6 +1164,19 @@ body {
 
     .v4-cardTitle {
         font-size: 2.5rem;
+    }
+
+    .v4-coreSection {
+        padding: 5rem 0;
+    }
+
+    .v4-holoCard {
+        padding: 2rem;
+    }
+
+    .v4-projectCardNew {
+        flex: 0 0 min(440px, 76vw);
+        height: 295px;
     }
 
     /* Cinematic Project - Tablet can likely handle vertical stack or smaller horizontal */
@@ -1103,11 +1194,10 @@ body {
 }
 
 /* MOBILE - Below 768px */
-/* MOBILE - Below 768px */
 @media (max-width: 768px) {
     .v4-container {
         overflow-x: hidden;
-        padding: 0 1rem 80px 1rem; /* Reduced bottom clearance as nav is gone */
+        padding: 0;
     }
 
     .v4-terminalNav {
@@ -1123,13 +1213,14 @@ body {
 
     /* Consolidate Top Left HUD */
     .v4-hudCorner.top-left {
-        top: 10px;
+        top: max(10px, env(safe-area-inset-top, 10px));
         left: 10px;
         min-width: unset;
         min-height: unset;
         border-width: 1px 0 0 1px;
         padding: 5px 0 0 8px !important;
-        transform: scale(0.9);
+        transform: scale(0.88);
+        transform-origin: top left;
     }
 
     /* Hide 3D Cube & Terminal Widget for performance and clarity */
@@ -1141,15 +1232,16 @@ body {
 
     /* TYPOGRAPHY SYSTEM */
     .v4-sectionHeading {
-        font-size: 2.2rem;
-        margin: 3rem 0 1.5rem 0;
-        line-height: 1.1;
+        font-size: clamp(2.1rem, 9.5vw, 3.2rem);
+        margin: 2.5rem 0 1.25rem 0;
+        line-height: 1.05;
     }
 
     /* Hero Section */
     .v4-heroSection {
-        height: 70vh; /* Shorter hero on mobile */
-        padding-top: 50px;
+        min-height: 74dvh;
+        height: auto;
+        padding: 5.5rem 1.25rem 3rem;
     }
 
     .v4-heroContent {
@@ -1157,18 +1249,19 @@ body {
     }
 
     .v4-monolithText {
-        font-size: 16vw; 
-        line-height: 1.0;
+        font-size: clamp(3.1rem, 15.5vw, 6.2rem);
+        line-height: 0.95;
         margin: 0;
-        white-space: normal; /* Allow wrapping if needed, though viewport units usually prevent this */
+        white-space: normal;
     }
 
     .v4-monolithSub {
-        font-size: 0.75rem;
+        font-size: clamp(0.65rem, 2.7vw, 0.85rem);
         letter-spacing: 0.1rem;
-        padding: 0.5rem 1rem;
-        margin-top: 1.5rem;
-        width: 80%;
+        padding: 0.5rem 0.9rem;
+        margin-top: 1.35rem;
+        width: auto;
+        max-width: 100%;
     }
 
     /* Bento Grid (Arsenal) */
@@ -1200,60 +1293,104 @@ body {
     }
 
     /* Stack Row Layout */
+    .v4-stackInner {
+        padding: 0 1.25rem;
+    }
+
+    .v4-stackSubtitle {
+        font-size: 0.92rem;
+        margin-bottom: 2rem;
+    }
+
     .v4-stackRow {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.8rem;
-        padding: 1.5rem 0;
+        gap: 0.85rem;
+        padding: 1.35rem 0;
     }
 
     .v4-stackRowLabel {
         min-width: unset;
         font-size: 0.9rem;
-        opacity: 0.5;
+        opacity: 0.6;
     }
 
     .v4-stackPills {
-        gap: 0.6rem;
+        gap: 0.55rem;
     }
 
     .v4-stackPill {
-        padding: 0.4rem 0.8rem;
+        padding: 0.45rem 0.85rem;
         font-size: 0.8rem;
+    }
+
+    .v4-stackTag {
+        font-size: 0.78rem;
+        padding: 0.45rem 0.8rem;
+    }
+
+    /* System Core */
+    .v4-coreSection {
+        padding: 3.5rem 0;
+    }
+
+    .v4-coreGrid {
+        margin-top: 2rem;
+        gap: 1.25rem;
+    }
+
+    .v4-holoCard {
+        padding: 1.5rem;
+        border-radius: 18px;
+    }
+
+    .v4-holoIcon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+        border-radius: 12px;
     }
 
     /* Project Carousel */
     .v4-carouselSection {
-        padding: 3rem 0;
+        padding: 3.5rem 0 2.5rem;
     }
 
     .v4-carouselTrack {
-        gap: 1.5rem;
-        padding: 2rem 5vw;
+        gap: 1.25rem;
+        padding: 1.75rem 0;
     }
 
     .v4-projectCardNew {
-        flex: 0 0 calc(100vw - 3rem);
-        height: 300px;
-    }
-
-    .v4-cardFront, .v4-cardBack {
-        padding: 1.5rem;
-        border-radius: 16px;
+        flex: 0 0 min(400px, calc(100vw - 2.75rem));
+        height: 285px;
     }
 
     .v4-cardNumber {
-        font-size: 1.4rem;
-        margin: 1.5rem 0;
+        font-size: 1.3rem;
+        margin: 1rem 0;
     }
 
     .v4-cardTitleNew {
-        font-size: 1.8rem;
+        font-size: 1.65rem;
     }
 
     .v4-cardDesc {
-        font-size: 0.85rem;
-        margin-top: 0.5rem;
+        font-size: 0.88rem;
+        line-height: 1.45;
+        margin-top: 0.4rem;
+        padding: 0;
+    }
+
+    .v4-cardDesc p {
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+    }
+
+    .v4-cardActions {
+        margin-top: 0.9rem;
+        flex-wrap: wrap;
     }
 
     .v4-carouselNav {
@@ -1262,62 +1399,64 @@ body {
     }
 
     .v4-navArrow {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .v4-carouselHint {
+        padding: 0 1.25rem;
+        line-height: 1.5;
     }
 
     /* Footer */
-    .v4-megaLink {
-        font-size: 2.5rem;
-        letter-spacing: 1px;
-    }
-
     .v4-footerIcon {
         width: 45px;
         height: 45px;
     }
+
+    .v4-homeBubble {
+        width: 52px;
+        height: 52px;
+        font-size: 1.1rem;
+    }
 }
 
-/* --- SMALL PHONE REFINEMENTS (≤480px) --- */
+/* --- SMALL PHONE REFINEMENTS (<=480px) --- */
 @media (max-width: 480px) {
     .v4-monolithText {
-        font-size: 16vw;
-        /* Slightly larger relative to screen to keep punchy but avoid overflow */
+        font-size: clamp(2.85rem, 15.5vw, 4.25rem);
     }
 
     .v4-monolithSub {
-        font-size: 0.6rem;
-        letter-spacing: 0.1rem;
-        padding: 0.5rem 1rem;
+        font-size: 0.62rem;
+        letter-spacing: 0.08rem;
+        padding: 0.45rem 0.75rem;
     }
 
-    .v4-hudCorner {
-        transform: scale(0.6);
-        pointer-events: none;
-        /* Prevent interference on small screens */
-    }
-
-    .v4-hudCorner.top-right {
-        display: none;
-        /* Remove redundant status on small screens to save space */
+    .v4-hudCorner.top-left {
+        transform: scale(0.8);
     }
 
     .v4-projectCardNew {
         flex: 0 0 calc(100vw - 2rem);
-        height: 380px;
-        /* Taller for narrow text */
+        height: 275px;
+    }
+
+    .v4-cardBackHeader {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .v4-cardBackTitle {
+        font-size: 1.1rem;
     }
 
     .v4-cardTitleNew {
-        font-size: 2.2rem;
-    }
-
-    .v4-cardBack {
-        padding: 1rem;
+        font-size: 1.5rem;
     }
 
     .v4-cardDesc {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
     }
 
     .v4-coreGrid {
@@ -1325,7 +1464,24 @@ body {
     }
 
     .v4-sectionHeading {
-        font-size: 2rem;
+        font-size: clamp(1.85rem, 10vw, 2.5rem);
+    }
+}
+
+/* LANDSCAPE PHONES / SHORT VIEWPORTS */
+@media (max-height: 520px) and (max-width: 960px) {
+    .v4-heroSection {
+        min-height: 100dvh;
+        padding: 4.5rem 1.5rem 2.5rem;
+    }
+
+    .v4-monolithText {
+        font-size: clamp(2.75rem, 14vh, 5rem);
+    }
+
+    .v4-terminalWidget,
+    .v4-artifactWrapper {
+        display: none !important;
     }
 }
 
@@ -1375,6 +1531,21 @@ body {
 
 .v4-holoCard:hover::before {
     opacity: 1;
+}
+
+.v4-holoTitle {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    color: #fff;
+    margin-bottom: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.v4-holoDesc {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    font-weight: 300;
 }
 
 .v4-holoIcon {
@@ -1522,6 +1693,7 @@ body {
 .v4-carouselContainer {
     overflow: hidden;
     position: relative;
+    touch-action: pan-y;
 }
 
 .v4-carouselTrack {
@@ -2280,26 +2452,51 @@ body {
     100% { transform: rotate(360deg) scale(1); }
 }
 
+.v4-laptop-scaler {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+}
+
 @media (max-width: 900px) {
-    .v4-laptop {
-        transform: scale(0.8) rotateX(60deg);
+    .v4-laptop-scaler {
+        transform: scale(0.76);
     }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
+    .v4-laptop-scaler {
+        transform: scale(0.58);
+    }
+}
+
+@media (max-width: 400px) {
+    .v4-laptop-scaler {
+        transform: scale(0.48);
+    }
+}
+
+@media (max-height: 550px) {
+    .v4-laptop-scaler {
+        transform: scale(0.52);
+    }
+
     .v4-laptop {
-        transform: scale(0.6) rotateX(60deg);
+        margin-top: 110px;
     }
 }
 
 /* Keep core content clear of the fixed interface at every viewport. */
-.v4-coreSection { width: min(1400px, calc(100% - 2 * clamp(24px, 5vw, 80px))); }
+.v4-coreSection { width: min(1400px, calc(100% - 2 * clamp(20px, 5vw, 80px))); }
 .v4-coreGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .v4-projectStatus { color: #ccc; text-align: center; padding: 24px; }
 .v4-projectStatus a { color: #a5f3c3; }
 .v4-cardBtn { text-decoration: none; }
 .v4-cardNumber { overflow-wrap: anywhere; font-size: clamp(1.2rem, 2vw, 2rem); }
 @media (max-width: 900px) { .v4-coreGrid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .v4-holoCard { padding: 1.5rem; } }
+@media (max-width: 480px) { .v4-holoCard { padding: 1.25rem; } }
 
 /* Project cards: restrained materials and clear, useful details. */
 .v4-cardFront, .v4-cardBack { border-radius: 22px; padding: 30px 34px; backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid #ffffff36; box-shadow: 0 22px 50px #0009, inset 0 1px #ffffff30; }

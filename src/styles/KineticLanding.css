@@ -3,11 +3,21 @@
 .kinetic-container {
     position: relative;
     width: 100vw;
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     background: #000;
     font-family: 'Anton', sans-serif;
     user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .kinetic-container {
+        cursor: none;
+    }
 }
 
 /* --- SECTIONS --- */
@@ -81,8 +91,8 @@
 }
 
 .title-huge {
-    font-size: 15vw;
-    line-height: 0.8;
+    font-size: clamp(3.75rem, 13vw, 14rem);
+    line-height: 0.82;
     margin: 0;
     color: #fff;
     text-transform: uppercase;
@@ -93,10 +103,10 @@
 .subtitle-mono {
     display: block;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 1rem;
-    letter-spacing: 0.5rem;
-    color: rgba(255, 255, 255, 0.6);
-    margin-top: 1rem;
+    font-size: clamp(0.75rem, 1.1vw, 1.05rem);
+    letter-spacing: clamp(0.2rem, 0.45vw, 0.5rem);
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 0.85rem;
     text-align: center;
 }
 
@@ -201,52 +211,47 @@
     .section-layer {
         flex-direction: column;
         justify-content: center;
-        /* Generally center, but we offset children */
+        cursor: pointer;
     }
 
     .section-code {
-        /* Mobile Split: Left(60%) to Right(50%) */
-        clip-path: polygon(0 0, 100% 0, 100% 50%, 0 60%);
+        /* Mobile Split: Left(54%) to Right(46%) for balanced top/bottom tap zones */
+        clip-path: polygon(0 0, 100% 0, 100% 46%, 0 54%);
         z-index: 2;
     }
 
-    /* PERFECT ALIGNMENT FIX: Use the exact same coordinates for the line */
     .glass-separator {
         width: 100%;
         height: 100%;
         top: 0;
         left: 0;
         background: rgba(255, 255, 255, 0.5);
-        /* Create a thin strip using clip-path math */
-        /* Top Edge: 0,60 -> 100,50 */
-        /* Bottom Edge: 0,60.3 -> 100,50.3 (Creates ~0.3% thickness) */
-        clip-path: polygon(0 60%, 100% 50%, 100% 50.3%, 0 60.3%);
+        clip-path: polygon(0 54%, 100% 46%, 100% 46.3%, 0 54.3%);
         transform: none;
-        /* No rotation guessing */
         box-shadow: none;
-        /* Shadow doesn't work well with clip-path strip */
     }
 
     .title-huge {
-        font-size: 15vw;
+        font-size: clamp(4rem, 17vw, 8.5rem);
     }
 
     .subtitle-mono {
-        font-size: 0.8rem;
-        letter-spacing: 0.2rem;
+        font-size: clamp(0.72rem, 2.4vw, 0.95rem);
+        letter-spacing: 0.25rem;
+        margin-top: 0.65rem;
     }
 
     .kinetic-container {
         cursor: pointer;
     }
 
-    /* VITAL FIX: Move text explicitely into visible zones */
+    /* Position text cleanly in the middle of top (0-50%) and bottom (50-100%) zones */
     .section-code .kinetic-content {
-        transform: translateY(-20vh) !important;
+        transform: translateY(-23dvh) !important;
     }
 
     .section-music .kinetic-content {
-        transform: translateY(20vh) !important;
+        transform: translateY(19dvh) !important;
     }
 
     .text-offset-right,
@@ -256,53 +261,89 @@
 
     .text-code-container,
     .text-music-container {
-        padding: 0;
+        padding: 0 1.25rem;
     }
 
-    /* UI Spacing Fix & Alignment */
+    /* Keep hint & footer neatly stacked at bottom without touching MUSIC/ARTIST */
     .center-hint-v3 {
-        bottom: 6rem;
+        bottom: calc(2.1rem + env(safe-area-inset-bottom, 0px));
         width: 100%;
         left: 0;
         transform: none;
         text-align: center;
         white-space: nowrap;
+        font-size: 0.72rem;
+        letter-spacing: 0.2rem;
+    }
+
+    .kinetic-footer {
+        bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
     }
 }
 
-/* SMALL PHONES (iPhone SE, etc.) */
+/* SMALL PHONES (iPhone SE, 320px-480px) */
 @media (max-width: 480px) {
     .title-huge {
-        font-size: 18vw;
+        font-size: clamp(3.75rem, 20vw, 5.5rem);
     }
 
     .section-code .kinetic-content {
-        transform: translateY(-18vh) !important;
+        transform: translateY(-22dvh) !important;
     }
 
     .section-music .kinetic-content {
-        transform: translateY(18vh) !important;
+        transform: translateY(18dvh) !important;
     }
 
     .center-hint-v3 {
-        bottom: 7rem;
+        bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
         font-size: 0.65rem;
-        letter-spacing: 0.15rem;
+        letter-spacing: 0.16rem;
     }
 }
 
-/* TABLET / SMALL LAPTOP (Landscape or Portrait) */
-@media (min-width: 769px) and (max-width: 1024px) {
+/* LANDSCAPE PHONES / VERY SHORT VIEWPORTS */
+@media (max-height: 520px) {
+    .section-layer {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .section-code {
+        clip-path: polygon(0 0, 54% 0, 46% 100%, 0 100%);
+    }
+
+    .glass-separator {
+        width: 100%;
+        height: 100%;
+        clip-path: polygon(54% 0, 54.3% 0, 46.3% 100%, 46% 100%);
+    }
+
+    .section-code .kinetic-content {
+        transform: translate(-22vw, 0) !important;
+    }
+
+    .section-music .kinetic-content {
+        transform: translate(22vw, 0) !important;
+    }
+
     .title-huge {
-        font-size: 12vw;
+        font-size: clamp(2.75rem, 12vh, 5rem);
     }
 
-    .text-offset-right {
-        transform: translateX(10vw);
+    .subtitle-mono {
+        font-size: 0.68rem;
+        letter-spacing: 0.2rem;
+        margin-top: 0.4rem;
     }
 
-    .text-offset-left {
-        transform: translateX(-10vw);
+    .center-hint-v3 {
+        bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
+        font-size: 0.65rem;
+    }
+
+    .kinetic-footer {
+        bottom: calc(0.45rem + env(safe-area-inset-bottom, 0px));
     }
 }
 

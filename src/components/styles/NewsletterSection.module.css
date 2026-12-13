@@ -187,21 +187,27 @@
 /* Responsive */
 @media (max-width: 768px) {
     .section {
-        padding: 5rem 4vw;
-        min-height: 70vh;
+        padding: 4.5rem 1.25rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+        min-height: auto;
+    }
+
+    .container {
+        gap: 2.5rem;
     }
 
     .content {
-        padding: 2.5rem 2rem;
-        gap: 2rem;
+        padding: 2.25rem 1.5rem;
+        gap: 1.75rem;
+        border-radius: 18px;
     }
 
     .title {
-        font-size: clamp(2rem, 8vw, 3rem);
+        font-size: clamp(2.4rem, 11vw, 3.5rem);
+        margin-bottom: 1.25rem;
     }
 
     .description {
-        font-size: 1rem;
+        font-size: 0.96rem;
     }
 
     .inputWrapper {
@@ -213,12 +219,27 @@
     }
 
     .socialLinks {
-        gap: 1.5rem;
+        gap: 1.15rem;
+        flex-wrap: wrap;
     }
 
     .socialIcon {
-        width: 45px;
-        height: 45px;
-        font-size: 1.1rem;
+        width: 46px;
+        height: 46px;
+        font-size: 1.15rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section {
+        padding: 3.75rem 1rem calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .content {
+        padding: 1.85rem 1.15rem;
+    }
+
+    .title {
+        font-size: clamp(2.1rem, 12vw, 3rem);
     }
 }

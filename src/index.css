@@ -17,9 +17,9 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
-  overflow-y: scroll;
-  /* Force scrollbar */
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -27,16 +27,21 @@ body {
   background-color: var(--color-dark);
   color: var(--color-light);
   overflow-x: hidden;
-  /* Ensure snappy feel */
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Snap individual sections */
-section {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  /* Force stop at each section */
+/* Gentle proximity snap only on desktop viewports when appropriate */
+@media (min-width: 1025px) and (min-height: 700px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  section {
+    scroll-snap-align: start;
+  }
 }
 
 a {

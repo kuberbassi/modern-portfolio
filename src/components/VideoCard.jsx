@@ -1,9 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import styles from './styles/VideoCard.module.css';
 
 const VideoCard = ({ video, onClick, index }) => {
     const [isHovered, setIsHovered] = useState(false);
+    const [isTouch, setIsTouch] = useState(false);
+
+    useEffect(() => {
+        const mq = window.matchMedia('(hover: none), (pointer: coarse)');
+        const update = () => setIsTouch(mq.matches);
+        update();
+        mq.addEventListener('change', update);
+        return () => mq.removeEventListener('change', update);
+    }, []);
 
     // Mouse position for magnetic effect
     const mouseX = useMotionValue(0);
@@ -18,6 +27,7 @@ const VideoCard = ({ video, onClick, index }) => {
     const rotateY = useTransform(springX, [-50, 50], [-5, 5]);
 
     const handleMouseMove = (e) => {
+        if (isTouch) return;
         const rect = e.currentTarget.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
@@ -42,16 +52,16 @@ const VideoCard = ({ video, onClick, index }) => {
                 stiffness: 100,
                 damping: 15
             }}
-            whileHover={{
+            whileHover={isTouch ? undefined : {
                 scale: 1.05,
                 transition: { type: "spring", stiffness: 300, damping: 20 }
             }}
             whileTap={{ scale: 0.98 }}
             onMouseMove={handleMouseMove}
-            onMouseEnter={() => setIsHovered(true)}
+            onMouseEnter={() => { if (!isTouch) setIsHovered(true); }}
             onMouseLeave={handleMouseLeave}
             onClick={() => onClick(video)}
-            style={{
+            style={isTouch ? undefined : {
                 rotateX,
                 rotateY,
                 transformStyle: "preserve-3d"
@@ -70,7 +80,7 @@ const VideoCard = ({ video, onClick, index }) => {
                 <motion.div
                     className={styles.playOverlay}
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: isHovered ? 1 : 0 }}
+                    animate={{ opacity: (isHovered || isTouch) ? 1 : 0 }}
                     transition={{ duration: 0.3 }}
                 >
                     <motion.div

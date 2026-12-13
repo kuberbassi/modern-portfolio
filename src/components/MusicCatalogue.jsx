@@ -8,6 +8,15 @@ const MusicCatalogue = () => {
     const containerRef = useRef(null);
     const [songs, setSongs] = useState([]);
     const [hoveredIndex, setHoveredIndex] = useState(null);
+    const [isTouch, setIsTouch] = useState(false);
+
+    useEffect(() => {
+        const mq = window.matchMedia('(hover: none), (pointer: coarse)');
+        const update = () => setIsTouch(mq.matches);
+        update();
+        mq.addEventListener('change', update);
+        return () => mq.removeEventListener('change', update);
+    }, []);
 
     useEffect(() => {
         // Fetch songs
@@ -22,11 +31,14 @@ const MusicCatalogue = () => {
 
         const wrapper = wrapperRef.current;
         const container = containerRef.current;
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
         let x = 0;
         let mouseVelocity = 0;
         let isDragging = false;
+        let dragAxisLocked = null; // null | 'x' | 'y'
         let startX = 0;
+        let startY = 0;
         let startScrollX = 0;
         let dragVelocity = 0;
         let lastX = 0;
@@ -34,7 +46,7 @@ const MusicCatalogue = () => {
 
         // Desktop Mouse Listeners
         const handleMouseMove = (e) => {
-            if (isDragging) return;
+            if (isDragging || !finePointer.matches) return;
             const rect = container.getBoundingClientRect();
             const mouseX = e.clientX - rect.left;
             const normalizedX = (mouseX / rect.width) * 2 - 1;
@@ -46,8 +58,11 @@ const MusicCatalogue = () => {
         };
 
         const handleTouchStart = (e) => {
+            if (e.touches.length !== 1) return;
             isDragging = true;
+            dragAxisLocked = null;
             startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
             startScrollX = x;
             mouseVelocity = 0;
             dragVelocity = 0;
@@ -56,9 +71,25 @@ const MusicCatalogue = () => {
         };
 
         const handleTouchMove = (e) => {
-            if (!isDragging) return;
+            if (!isDragging || e.touches.length !== 1) return;
             const currentX = e.touches[0].clientX;
+            const currentY = e.touches[0].clientY;
             const deltaX = currentX - startX;
+            const deltaY = currentY - startY;
+
+            if (!dragAxisLocked) {
+                if (Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8) return;
+                dragAxisLocked = Math.abs(deltaX) > Math.abs(deltaY) ? 'x' : 'y';
+            }
+
+            if (dragAxisLocked === 'y') {
+                // User is scrolling vertically; release horizontal drag
+                isDragging = false;
+                dragVelocity = 0;
+                wrapper.style.willChange = 'auto';
+                return;
+            }
+
             x = startScrollX + deltaX;
             dragVelocity = currentX - lastX;
             lastX = currentX;
@@ -67,14 +98,15 @@ const MusicCatalogue = () => {
 
         const handleTouchEnd = () => {
             isDragging = false;
+            dragAxisLocked = null;
             wrapper.style.willChange = 'auto';
         };
 
         container.addEventListener('mousemove', handleMouseMove);
         container.addEventListener('mouseleave', handleMouseLeave);
-        container.addEventListener('touchstart', handleTouchStart);
-        container.addEventListener('touchmove', handleTouchMove);
-        container.addEventListener('touchend', handleTouchEnd);
+        container.addEventListener('touchstart', handleTouchStart, { passive: true });
+        container.addEventListener('touchmove', handleTouchMove, { passive: true });
+        container.addEventListener('touchend', handleTouchEnd, { passive: true });
 
         // Ticker
         const ticker = gsap.ticker.add(() => {
@@ -132,9 +164,9 @@ const MusicCatalogue = () => {
                         target="_blank"
                         rel="noreferrer"
                         className={styles.item}
-                        onHoverStart={() => setHoveredIndex(i)}
+                        onHoverStart={() => { if (!isTouch) setHoveredIndex(i); }}
                         onHoverEnd={() => setHoveredIndex(null)}
-                        whileHover={{
+                        whileHover={isTouch ? undefined : {
                             scale: 1.08,
                             transition: { type: "spring", stiffness: 300, damping: 20 }
                         }}
@@ -143,7 +175,7 @@ const MusicCatalogue = () => {
                         <motion.div
                             className={styles.overlay}
                             initial={{ opacity: 0 }}
-                            animate={{ opacity: hoveredIndex === i ? 1 : 0 }}
+                            animate={{ opacity: (isTouch || hoveredIndex === i) ? 1 : 0 }}
                             transition={{ duration: 0.3 }}
                         >
                             <span className={styles.songTitle}>{song.title}</span>
@@ -172,7 +204,7 @@ const MusicCatalogue = () => {
                 transition={{ duration: 0.6, delay: 0.3 }}
             >
                 <div className={styles.arrowLeft}></div>
-                <span>Hover or drag to explore</span>
+                <span>{isTouch ? 'Swipe or tap to listen' : 'Hover or drag to explore'}</span>
                 <div className={styles.arrowRight}></div>
             </motion.div>
         </section>

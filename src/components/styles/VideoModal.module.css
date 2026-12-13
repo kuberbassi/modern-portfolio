@@ -132,42 +132,66 @@
 }
 
 /* Responsive */
+@media (max-width: 1180px) {
+    .navButton.prev {
+        left: 1rem;
+    }
+
+    .navButton.next {
+        right: 1rem;
+    }
+}
+
 @media (max-width: 768px) {
     .backdrop {
-        padding: 1rem;
+        padding: 1rem 0.85rem calc(4.75rem + env(safe-area-inset-bottom, 0px));
     }
 
     .modalContainer {
         border-radius: 16px;
+        max-height: calc(100dvh - 6.5rem);
+        overflow-y: auto;
     }
 
     .closeButton {
-        top: 1rem;
-        right: 1rem;
-        width: 40px;
-        height: 40px;
-        font-size: 1.2rem;
+        top: max(0.85rem, env(safe-area-inset-top, 0.85rem));
+        right: 0.85rem;
+        width: 42px;
+        height: 42px;
+        font-size: 1.15rem;
     }
 
     .info {
-        padding: 1.5rem;
+        padding: 1.1rem 1.25rem;
     }
 
     .title {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .meta {
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: 0.75rem;
     }
 
     .navButton {
-        width: 50px;
-        height: 50px;
-        font-size: 1.2rem;
+        top: auto;
+        bottom: max(0.95rem, env(safe-area-inset-bottom, 0.95rem));
+        transform: none;
+        width: 48px;
+        height: 48px;
+        font-size: 1.15rem;
+        background: rgba(20, 20, 20, 0.85);
+        border-color: rgba(255, 255, 255, 0.22);
     }
 
     .navButton.prev {
-        left: 0.5rem;
+        left: calc(50% - 60px);
     }
 
     .navButton.next {
-        right: 0.5rem;
+        right: calc(50% - 60px);
     }
 }

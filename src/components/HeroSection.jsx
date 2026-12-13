@@ -12,7 +12,10 @@ const HeroSection = () => {
         const textLayer = textRef.current;
         if (!textLayer) return;
 
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
         const handleMouseMove = (e) => {
+            if (!finePointer.matches) return;
             const { clientX, clientY } = e;
             const { innerWidth, innerHeight } = window;
 

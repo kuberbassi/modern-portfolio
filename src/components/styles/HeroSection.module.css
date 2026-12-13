@@ -1,6 +1,8 @@
 .hero {
     width: 100%;
     height: 100vh;
+    height: 100dvh;
+    min-height: 540px;
     position: relative;
     background-color: transparent;
     color: #F2F2F2;
@@ -203,38 +205,69 @@
         opacity: 0.02;
         /* Reduce noise on small screens for better clarity */
     }
+
+    .footerInfo {
+        padding: 0 5rem;
+    }
 }
 
 @media (max-width: 768px) {
+    .hero {
+        min-height: 520px;
+    }
+
     .imageLayer {
-        height: 60%;
-        bottom: 5rem;
+        height: 56%;
+        bottom: 4.5rem;
+        opacity: 0.78;
     }
 
     .slogan {
-        font-size: clamp(2.5rem, 10vw, 4rem);
-        padding: 0 1rem;
-        /* Add breathing room */
+        font-size: clamp(2.65rem, 11.5vw, 4.25rem);
+        padding: 0 1.25rem;
+        line-height: 0.88;
     }
 
     .footerInfo {
         display: none;
         /* Hide on mobile to clean up */
     }
-
-    /* Ensure image doesn't block text readability if they overlap */
-    .imageLayer {
-        opacity: 0.8;
-    }
 }
 
 @media (max-width: 480px) {
+    .imageLayer {
+        height: 50%;
+        bottom: 5.5rem;
+    }
+
     .slogan {
-        font-size: clamp(2rem, 12vw, 3rem);
+        font-size: clamp(2.25rem, 12.2vw, 3.2rem);
+        padding: 0 1rem;
     }
 
     .smallLabel {
-        font-size: 0.6rem;
-        letter-spacing: 0.2em;
+        font-size: 0.65rem;
+        letter-spacing: 0.18em;
+        margin-bottom: 0.75rem;
+    }
+}
+
+@media (max-height: 520px) and (max-width: 960px) {
+    .hero {
+        min-height: 100dvh;
+    }
+
+    .imageLayer {
+        height: 75%;
+        bottom: -5%;
+        opacity: 0.55;
+    }
+
+    .slogan {
+        font-size: clamp(2.25rem, 12vh, 3.75rem);
+    }
+
+    .footerInfo {
+        display: none;
     }
 }

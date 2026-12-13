@@ -18,7 +18,8 @@ const InteractiveDotGrid = () => {
         // Initialize particles with organic random positions
         const initParticles = () => {
             particlesRef.current = [];
-            const particleCount = Math.floor((width * height) / 12000); // Optimized count
+            const maxParticles = width <= 768 ? 35 : 75;
+            const particleCount = Math.min(Math.floor((width * height) / 12000), maxParticles); // Optimized & capped count
             for (let i = 0; i < particleCount; i++) {
                 particlesRef.current.push({
                     x: Math.random() * width,
@@ -43,7 +44,9 @@ const InteractiveDotGrid = () => {
         setCanvasSize();
         window.addEventListener('resize', setCanvasSize);
 
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
         const handleMouseMove = (e) => {
+            if (!finePointer.matches) return;
             mouseRef.current = { x: e.clientX, y: e.clientY };
         };
         window.addEventListener('mousemove', handleMouseMove);

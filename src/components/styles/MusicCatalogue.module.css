@@ -52,6 +52,7 @@
     padding: 2rem 0;
     position: relative;
     z-index: 5;
+    touch-action: pan-y;
 }
 
 .item {
@@ -170,16 +171,22 @@
 /* Responsive */
 @media (max-width: 768px) {
     .section {
-        padding: 5rem 0;
+        min-height: auto;
+        padding: 4.5rem 0;
     }
 
     .header {
-        margin-bottom: 3rem;
+        margin-bottom: 2.25rem;
+    }
+
+    .catalogueWrapper {
+        gap: 1.25rem;
+        padding: 1.25rem 0;
     }
 
     .item {
-        width: 220px;
-        height: 220px;
+        width: 210px;
+        height: 210px;
     }
 
     .title {
@@ -187,28 +194,60 @@
     }
 
     .guidance {
-        margin-top: 3rem;
-        font-size: 0.75rem;
+        margin-top: 2.25rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
     }
 
     .arrowLeft,
     .arrowRight {
-        width: 30px;
+        width: 26px;
     }
 }
 
 @media (max-width: 480px) {
+    .section {
+        padding: 3.75rem 0;
+    }
+
     .item {
-        width: 180px;
-        height: 180px;
+        width: 175px;
+        height: 175px;
+    }
+
+    .songTitle {
+        font-size: 0.92rem;
+    }
+
+    .playIcon {
+        width: 40px;
+        height: 40px;
+        font-size: 0.95rem;
     }
 
     .title {
-        font-size: clamp(2rem, 15vw, 3rem);
+        font-size: clamp(2.25rem, 14vw, 3.25rem);
     }
 
     .guidance {
-        gap: 1rem;
-        font-size: 0.65rem;
+        gap: 0.75rem;
+        font-size: 0.64rem;
+        padding: 0 1rem;
+        text-align: center;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .overlay {
+        justify-content: flex-end;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.85) 100%);
+        padding: 0.9rem;
+        gap: 0.5rem;
+    }
+
+    .playIcon {
+        width: 36px;
+        height: 36px;
+        font-size: 0.85rem;
     }
 }

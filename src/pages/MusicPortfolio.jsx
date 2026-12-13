@@ -145,7 +145,12 @@ const MusicPortfolio = () => {
     }, []);
 
     return (
-        <div style={{ backgroundColor: '#050505', minHeight: '100vh', color: '#fff', overflow: 'hidden', cursor: 'none' }}>
+        <div className="music-portfolio-root" style={{ backgroundColor: '#050505', minHeight: '100dvh', color: '#fff', overflowX: 'clip' }}>
+            <style>{`
+                @media (hover: hover) and (pointer: fine) {
+                    .music-portfolio-root { cursor: none; }
+                }
+            `}</style>
             <SEO
                 title="KUβER βΔSSI | Guitarist & Producer"
                 description="Professional guitarist and music producer creating high-energy rock instrumentals."

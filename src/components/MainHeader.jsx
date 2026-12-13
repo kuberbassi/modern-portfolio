@@ -35,7 +35,7 @@ const MainHeader = () => {
             top: 0,
             left: 0,
             width: '100%',
-            padding: 'clamp(1.5rem, 1vw, 2.5rem)',
+            padding: 'max(1rem, env(safe-area-inset-top, 1rem)) clamp(1.1rem, 2.5vw, 2.5rem) clamp(0.85rem, 1.5vw, 1.75rem)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -80,7 +80,7 @@ const MainHeader = () => {
                 .logo {
                     font-family: 'Anton', sans-serif;
                     text-transform: uppercase;
-                    font-size: 1.4rem;
+                    font-size: clamp(1.05rem, 4vw, 1.4rem);
                     text-decoration: none;
                     color: inherit;
                     letter-spacing: 0.05em;

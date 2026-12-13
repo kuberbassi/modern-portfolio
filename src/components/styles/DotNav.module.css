@@ -71,6 +71,17 @@
 }
 
 /* RESPONSIVE */
+@media (max-width: 1024px) {
+    .navContainer {
+        right: 0.75rem;
+        padding: 0.75rem 0.45rem;
+    }
+
+    .ul {
+        gap: 1.15rem;
+    }
+}
+
 @media (max-width: 768px) {
     .navContainer {
         display: none;
